@@ -100,6 +100,10 @@ p{margin:0 0 1em;max-width:68ch}
 .filters button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--white)}
 .gallery{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
 .gallery .photo[hidden]{display:none}
+.gallery.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.photo:has(img){border:0;background:var(--panel-2)}
+.page-hero.with-photo{background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.7) 55%,rgba(0,0,0,.45) 100%),url(../images/gallery/gym-mats.jpg) center 60%/cover no-repeat}
+.page-hero.with-photo .wrap{padding-block:clamp(64px,10vw,140px) clamp(40px,6vw,72px)}
 
 /* ---------- Team ---------- */
 .person{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;overflow:hidden}
