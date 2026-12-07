@@ -154,5 +154,5 @@ p{margin:0 0 1em;max-width:68ch}
 
 
 /* Header motto: club motto in the logo's italic serif, white */
-.brand .motto{font-family:Tinos,"Times New Roman",Times,serif;font-style:italic;font-weight:400;font-size:26px;line-height:1.1;text-transform:none;letter-spacing:.01em;color:var(--white);white-space:nowrap}
-@media(max-width:380px){.brand .motto{font-size:22px}}
+.brand .motto{font-family:Tinos,"Times New Roman",Times,serif;font-style:italic;font-weight:400;font-size:21px;line-height:1.1;text-transform:none;letter-spacing:.01em;color:var(--white);white-space:nowrap}
+@media(max-width:380px){.brand .motto{font-size:18px}}
