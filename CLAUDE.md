@@ -12,5 +12,6 @@ The site owner is non-technical and edits by asking Claude from the phone app. K
 - Videos: videos/ (H.264 MP4, 720px wide, metadata stripped, faststart) with a poster frame in images/gallery/. In the gallery a video is <figure class="photo video"> with a <video controls playsinline preload="none" poster=...>.
 - Events: one <article class="event"> per event. Move finished events to "Past events" (class="event past").
 - Resize big phone photos before adding (about 1600px wide, JPEG) so pages load fast.
-- Opening hours appear on index.html, classes.html and contact.html. Keep them in sync.
+- Class timetable lives on classes.html (from the club's Facebook timetable poster, Dec 2026; £5 per session, monthly unlimited passes). The short "Class times" tables on index.html and contact.html must match it.
+- Social: Facebook https://www.facebook.com/p/Virtus-K1-Kickboxing-61571324046117/ ; Instagram https://www.instagram.com/virtus_k1_kickboxing/ (handle is a best guess, unconfirmed). Footer links on all pages; follow cards on contact.html.
 - After changing css/style.css or js/main.js, bump the ?v= number on their links in ALL six pages so phones don't use an old cached copy.
