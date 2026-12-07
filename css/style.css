@@ -1,21 +1,21 @@
 /*
   Virtus K1 & Kickboxing — site styles
   VOICE: confident fight-night poster, but friendly to families
-  IDEA: a fight poster / ring canvas — black ground, red ropes, white type
-  COLOUR: black #0b0b0c dominant, white support, club red #d7141e accent, greys for panels
+  IDEA: the club logo on a fight-poster black ground
+  COLOUR: black #0b0b0c dominant, white support, club red #da4b43 (matches logo) accent, greys for panels
   TYPE: Oswald (headings, poster lettering) + Inter (body)
   To change the club colours, edit the variables just below.
 */
 :root{
-  --black:#0b0b0c;
+  --black:#000000;
   --panel:#17181a;
   --panel-2:#222326;
   --grey:#8d9096;
   --line:#2e3034;
   --white:#ffffff;
   --text:#e9e9ea;
-  --red:#d7141e;
-  --red-dark:#a50e16;
+  --red:#da4b43;
+  --red-dark:#b5372f;
   --max:1240px;
   color-scheme:dark;
 }
@@ -32,16 +32,16 @@ p{margin:0 0 1em;max-width:68ch}
 .wrap{max-width:var(--max);margin:0 auto}
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
 .band.alt{background:var(--panel)}
-.band.red{background:var(--red);color:var(--white)}
+.band.red{background:var(--red-dark);color:var(--white)}
 .band.red a{color:var(--white)}
 .lead{font-size:18px;color:#cfd0d3}
 .muted{color:var(--grey);font-size:14px}
 
 /* ---------- Header & navigation ---------- */
-.site-head{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.94);backdrop-filter:blur(6px);border-bottom:3px solid var(--red)}
+.site-head{position:sticky;top:0;z-index:20;background:#000;border-bottom:3px solid var(--red)}
 .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:56px;height:56px;border-radius:50%}
+.brand img{width:56px;height:56px}
 .brand span{font-family:Oswald,Impact,sans-serif;font-weight:700;font-size:20px;line-height:1;text-transform:uppercase;color:var(--white)}
 .brand small{display:block;color:var(--red);font-size:13px;font-weight:600}
 .nav{display:flex;gap:4px;flex-wrap:wrap}
@@ -66,15 +66,15 @@ p{margin:0 0 1em;max-width:68ch}
 :focus-visible{outline:3px solid var(--white);outline-offset:3px}
 
 /* ---------- Hero ---------- */
-.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 85% 40%,#3a0a0d 0%,var(--black) 60%)}
+.hero{position:relative;overflow:hidden;background:#000}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(40px,7vw,96px) max(5vw,16px)}
 .hero .tag{display:inline-block;background:var(--red);color:var(--white);font-weight:700;padding:4px 12px;border-radius:3px;margin-bottom:18px;font-size:14px}
 .hero-art{position:relative}
-.hero-art svg{width:100%;height:auto}
-.page-hero{background:linear-gradient(90deg,var(--black) 0%,#24070a 100%);border-bottom:1px solid var(--line)}
+.hero-art img{width:100%;max-width:460px;height:auto;margin-inline:auto}
+.page-hero{background:linear-gradient(90deg,#000 0%,#24070a 100%);border-bottom:1px solid var(--line)}
 .page-hero .wrap{padding:clamp(40px,6vw,80px) max(5vw,16px) clamp(28px,4vw,48px)}
 .page-hero h1{margin-bottom:.3em}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:380px;margin:0 auto;order:-1}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:300px;margin:0 auto;order:-1}}
 
 /* ---------- Cards & grids ---------- */
 .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
@@ -135,12 +135,9 @@ p{margin:0 0 1em;max-width:68ch}
 /* ---------- Footer ---------- */
 .site-foot{background:#050506;border-top:3px solid var(--red);padding:40px max(5vw,16px) 28px;color:var(--grey);font-size:14px}
 .site-foot .wrap{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.foot-badge{width:96px;height:96px;margin-bottom:14px}
 .site-foot h3{font-size:18px;margin-bottom:.5em}
 .site-foot a{color:#d9d9db}
 .site-foot ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .site-foot .copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px}
 
-@media(prefers-reduced-motion:no-preference){
-  .hero-art .rope{animation:sway 6s ease-in-out infinite alternate}
-  @keyframes sway{to{transform:translateY(4px)}}
-}

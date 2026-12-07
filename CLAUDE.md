@@ -5,8 +5,8 @@ The site owner is non-technical and edits by asking Claude from the phone app. K
 
 - Pages: index.html, classes.html, gallery.html, team.html, events.html, contact.html
 - The header and footer are repeated in every page. When changing the menu, footer, address or hours, change ALL six pages.
-- Colours live as CSS variables at the top of css/style.css (black, red #d7141e, white, greys).
-- Logo: images/logo.png (600px, hero), images/logo-small.png (header, apple-touch-icon), images/favicon.png. Real club logo, cut to a circle with a transparent outside.
+- Colours live as CSS variables at the top of css/style.css (black, red #da4b43 (matches the logo), white, greys).
+- Logo files in images/: logo-full.jpg (full logo on black, home page hero), logo-mark.png (helmet only, header), logo-badge.png (round white badge, footer), favicon.png, apple-touch-icon.png. Site black is pure #000 so the logo images blend in.
 - Gallery photos: images/gallery/. Each photo is a <figure class="photo" data-cat="kids|adults|family|competitions"> with an <img>.
 - Coach photos: images/team/. Replace the <span class="initials"> with an <img>.
 - Events: one <article class="event"> per event. Move finished events to "Past events" (class="event past").
