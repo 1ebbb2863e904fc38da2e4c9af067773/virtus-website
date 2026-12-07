@@ -3,8 +3,8 @@
 Plain static HTML/CSS site hosted on GitHub Pages. No build step: edit the .html files directly.
 The site owner is non-technical and edits by asking Claude from the phone app. Keep changes simple.
 
-- Pages: index.html, classes.html, gallery.html, team.html, events.html, kit.html, contact.html
-- The header and footer are repeated in every page. When changing the menu, footer, address or hours, change ALL seven pages.
+- Pages: index.html, classes.html, gallery.html, team.html, events.html, social.html, kit.html, contact.html
+- The header and footer are repeated in every page. When changing the menu, footer, address or hours, change ALL eight pages.
 - Colours live as CSS variables at the top of css/style.css (black, red #da4b43 (matches the logo), white, greys).
 - Logo files in images/: logo-full.webp + logo-full.png fallback (full logo cut out on a transparent background, sits on the grey-to-black gradient in the home page hero), logo-mark.png (helmet only, header), logo-badge.png (round white badge, footer), favicon.png, apple-touch-icon.png. Site black is pure #000 so the logo images blend in.
 - Gallery photos: images/gallery/ (EXIF stripped, auto-rotated, max 1600px). Each photo is a <figure class="photo" data-cat="kids|family|women|fight|gym"> with an <img> (width/height attrs set; portrait shots get an object-position style so faces stay in the 4:3 tile). Filter buttons on gallery.html match those categories. squad.jpg is also the home page feature band; fight-night-win.jpg is on the events page; gym-mats.jpg is the classes page header background.
@@ -14,6 +14,7 @@ The site owner is non-technical and edits by asking Claude from the phone app. K
 - Resize big phone photos before adding (about 1600px wide, JPEG) so pages load fast.
 - Class timetable lives on classes.html (from the club's Facebook timetable poster, Dec 2026; £5 per session, monthly unlimited passes). The short "Class times" tables on index.html and contact.html must match it.
 - Social: Facebook https://www.facebook.com/p/Virtus-K1-Kickboxing-61571324046117/ ; Instagram https://www.instagram.com/virtus_k1_kickboxing/ (handle is a best guess, unconfirmed). Footer links on all pages; follow cards on contact.html.
-- After changing css/style.css or js/main.js, bump the ?v= number on their links in ALL seven pages so phones don't use an old cached copy.
+- After changing css/style.css or js/main.js, bump the ?v= number on their links in ALL eight pages so phones don't use an old cached copy.
 - Google reviews section on index.html (rating 5.0 from a gym listing, Dec 2026). Quotes go in the commented-out .rev-grid, word for word from real reviews only.
 - Club kit page kit.html: one .kit-item per product; photos go in images/kit/ (square crop works best). Prices say "ask at the gym" until Wayne gives real ones.
+- Social events page social.html (menu label "Socials"): annual summer BBQ and Christmas party. Photos go in images/social/. No dates yet; never invent them.
