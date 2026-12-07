@@ -15,3 +15,4 @@ The site owner is non-technical and edits by asking Claude from the phone app. K
 - Class timetable lives on classes.html (from the club's Facebook timetable poster, Dec 2026; £5 per session, monthly unlimited passes). The short "Class times" tables on index.html and contact.html must match it.
 - Social: Facebook https://www.facebook.com/p/Virtus-K1-Kickboxing-61571324046117/ ; Instagram https://www.instagram.com/virtus_k1_kickboxing/ (handle is a best guess, unconfirmed). Footer links on all pages; follow cards on contact.html.
 - After changing css/style.css or js/main.js, bump the ?v= number on their links in ALL six pages so phones don't use an old cached copy.
+- Google reviews section on index.html (rating 5.0 from a gym listing, Dec 2026). Quotes go in the commented-out .rev-grid, word for word from real reviews only.

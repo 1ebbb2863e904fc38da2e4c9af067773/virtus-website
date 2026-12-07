@@ -202,3 +202,16 @@ p{margin:0 0 1em;max-width:68ch}
 .fb .soc-btn{background:#1877f2}
 .ig .soc-btn{background:linear-gradient(90deg,#fa7e1e,#d62976 50%,#962fbf)}
 .soc:hover .soc-btn{filter:brightness(1.1)}
+
+/* ---------- Google reviews ---------- */
+.reviews{background:var(--panel)}
+.rev-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.rev-score{display:flex;align-items:center;gap:16px;background:#fff;color:#202124;border-radius:12px;padding:18px 24px}
+.rev-score svg{width:44px;height:44px;flex:none}
+.rev-score b{display:block;font-size:18px;color:#202124}
+.stars{color:#fbbc04;font-size:24px;letter-spacing:2px;line-height:1}
+.rev-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:28px}
+.review{margin:0;background:var(--black);border:1px solid var(--line);border-radius:10px;padding:22px}
+.review p{color:#e6e6e8;margin:10px 0 12px}
+.review footer{color:var(--grey);font-size:14px}
+@media(max-width:700px){.rev-head{grid-template-columns:1fr}.rev-score{justify-self:start}}
