@@ -41,7 +41,7 @@ p{margin:0 0 1em;max-width:68ch}
 .site-head{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.94);backdrop-filter:blur(6px);border-bottom:3px solid var(--red)}
 .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:48px;height:48px}
+.brand img{width:56px;height:56px;border-radius:50%}
 .brand span{font-family:Oswald,Impact,sans-serif;font-weight:700;font-size:20px;line-height:1;text-transform:uppercase;color:var(--white)}
 .brand small{display:block;color:var(--red);font-size:13px;font-weight:600}
 .nav{display:flex;gap:4px;flex-wrap:wrap}
