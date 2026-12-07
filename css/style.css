@@ -125,6 +125,7 @@ p{margin:0 0 1em;max-width:68ch}
 .person .body{padding:20px 22px 24px}
 .person .role{color:var(--red);font-weight:700;font-size:14px;margin-bottom:6px}
 .person p{color:#c5c6c9;margin:0}
+.person p+p{margin-top:.8em}
 
 /* ---------- Events & timetable ---------- */
 .events{display:grid;gap:16px}
