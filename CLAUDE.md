@@ -12,3 +12,4 @@ The site owner is non-technical and edits by asking Claude from the phone app. K
 - Events: one <article class="event"> per event. Move finished events to "Past events" (class="event past").
 - Resize big phone photos before adding (about 1600px wide, JPEG) so pages load fast.
 - Opening hours appear on index.html, classes.html and contact.html. Keep them in sync.
+- After changing css/style.css or js/main.js, bump the ?v= number on their links in ALL six pages so phones don't use an old cached copy.
