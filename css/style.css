@@ -100,6 +100,11 @@ p{margin:0 0 1em;max-width:68ch}
 .filters button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--white)}
 .gallery{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
 .gallery .photo[hidden]{display:none}
+.feature{position:relative;min-height:clamp(340px,55vw,620px);display:flex;align-items:flex-end;overflow:hidden;background:#000}
+.feature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.88) 100%)}
+.feature-text{position:relative;z-index:1;width:100%;padding:0 max(5vw,16px) clamp(28px,4vw,56px)}
+.feature-text p{color:#e6e6e8}
 .gallery.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .photo:has(img){border:0;background:var(--panel-2)}
 .page-hero.with-photo{background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.7) 55%,rgba(0,0,0,.45) 100%),url(../images/gallery/gym-mats.jpg) center 60%/cover no-repeat}
@@ -123,10 +128,12 @@ p{margin:0 0 1em;max-width:68ch}
 .event p{margin:0;color:#c5c6c9}
 .badge{display:inline-block;background:#3a3c41;color:var(--white);font-size:12px;font-weight:700;padding:2px 8px;border-radius:3px;margin-left:6px;vertical-align:middle;font-family:Inter,system-ui,sans-serif}
 .event.past{border-left-color:var(--grey)}
+.event.has-photo{grid-template-columns:minmax(0,220px) minmax(0,1fr);align-items:center}
+.event.has-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:6px}
 .hours{width:100%;border-collapse:collapse;font-size:16px}
 .hours td{padding:12px 0;border-bottom:1px solid var(--line)}
 .hours td:last-child{text-align:right;white-space:nowrap;color:var(--white);font-weight:600}
-@media(max-width:480px){.event{grid-template-columns:1fr}.event .date{text-align:left}.event .date b{display:inline;font-size:32px;margin-right:6px}}
+@media(max-width:480px){.event,.event.has-photo{grid-template-columns:1fr}.event .date{text-align:left}.event .date b{display:inline;font-size:32px;margin-right:6px}}
 
 /* ---------- Contact ---------- */
 .contact-list{list-style:none;padding:0;margin:0;display:grid;gap:18px}
