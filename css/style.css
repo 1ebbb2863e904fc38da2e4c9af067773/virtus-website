@@ -101,11 +101,11 @@ p{margin:0 0 1em;max-width:68ch}
 .gallery{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
 .gallery .photo[hidden]{display:none}
 .feature{position:relative;min-height:clamp(340px,55vw,620px);display:flex;align-items:flex-end;overflow:hidden;background:#000}
-.feature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:brightness(.7) saturate(.85)}
-.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.6) 45%,rgba(0,0,0,.9) 100%)}
+.feature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:brightness(.5) saturate(.7) blur(1px)}
+.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.72) 45%,rgba(0,0,0,.92) 100%)}
 .feature-text{position:relative;z-index:1;width:100%;padding:0 max(5vw,16px) clamp(28px,4vw,56px)}
 .feature-text p{color:#f0f0f2}
-.feature-text h2,.feature-text p{text-shadow:0 2px 12px rgba(0,0,0,.75)}
+.feature-text h2,.feature-text p{text-shadow:0 2px 4px rgba(0,0,0,.9),0 2px 16px rgba(0,0,0,.8)}
 .gallery.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .photo:has(img){border:0;background:var(--panel-2)}
 .page-hero.with-photo{background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.7) 55%,rgba(0,0,0,.45) 100%),url(../images/gallery/gym-mats.jpg) center 60%/cover no-repeat}
