@@ -103,6 +103,10 @@ p{margin:0 0 1em;max-width:68ch}
 .filters button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--white)}
 .gallery{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
 .gallery .photo[hidden]{display:none}
+/* Video tile: whole portrait video shown on black, caption at the top so it does not cover the controls */
+.photo.video{background:#000;border-style:solid}
+.photo.video video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.photo.video figcaption{top:0;bottom:auto;background:linear-gradient(rgba(0,0,0,.85),transparent);padding:10px 12px 24px;pointer-events:none}
 .feature{position:relative;min-height:clamp(340px,55vw,620px);display:flex;align-items:flex-end;overflow:hidden;background:#000}
 .feature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:brightness(.5) saturate(.7) blur(1px)}
 .feature::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.72) 45%,rgba(0,0,0,.92) 100%)}
