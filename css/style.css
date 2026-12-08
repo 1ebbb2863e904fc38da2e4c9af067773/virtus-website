@@ -49,7 +49,7 @@ p{margin:0 0 1em;max-width:68ch}
 .nav a:hover{color:var(--white);background:var(--panel-2)}
 .nav a[aria-current=page]{color:var(--white);background:var(--red)}
 .menu-btn{display:none;background:none;border:2px solid var(--line);color:var(--white);border-radius:6px;width:48px;height:44px;font-size:22px;cursor:pointer}
-@media(max-width:1080px){
+@media(max-width:1200px){
   .menu-btn{display:block}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--black);border-bottom:3px solid var(--red);padding:8px max(5vw,16px) 16px}
   .nav.open{display:flex}
@@ -256,3 +256,4 @@ p{margin:0 0 1em;max-width:68ch}
 .notice .tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:4px 12px;border-radius:3px;margin-bottom:12px;font-size:14px}
 .notice h2{margin-bottom:.3em}
 @media(max-width:600px){.notice .wrap{grid-template-columns:1fr}.notice-flyer{max-width:180px;margin:0 auto}.event.has-flyer{grid-template-columns:1fr}.event.has-flyer>a{max-width:260px}}
+.page-hero.with-photo.fighters{background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.7) 55%,rgba(0,0,0,.45) 100%),url(../images/gallery/fight-team.jpg) center 35%/cover no-repeat}
