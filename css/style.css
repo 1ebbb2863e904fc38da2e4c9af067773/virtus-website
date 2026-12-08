@@ -241,3 +241,18 @@ p{margin:0 0 1em;max-width:68ch}
 .social-body h2{margin-bottom:.4em}
 .social-body p{color:#d0d1d4}
 @media(max-width:760px){.social-ev{grid-template-columns:1fr}.social-ev:nth-child(even) .social-pic{order:0}.social-pic{min-height:200px}}
+
+/* ---------- Upcoming event with flyer + home notice ---------- */
+.event.has-flyer{grid-template-columns:minmax(0,280px) minmax(0,1fr);align-items:start;gap:28px}
+.event.has-flyer img{width:100%;height:auto;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.date-line{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:3px 10px;border-radius:3px;margin-bottom:10px;font-size:14px}
+.ev-facts{list-style:none;padding:0;margin:12px 0 14px;display:grid;gap:6px;color:#d0d1d4}
+.ev-facts b{color:var(--white)}
+.social-pic a{position:absolute;inset:0}
+.notice{background:linear-gradient(90deg,#3a0d10,#000 70%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.notice[hidden]{display:none}
+.notice .wrap{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(28px,4vw,48px) max(5vw,16px)}
+.notice-flyer img{width:100%;height:auto;border-radius:6px;transform:rotate(-3deg);box-shadow:0 10px 28px rgba(0,0,0,.6)}
+.notice .tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:4px 12px;border-radius:3px;margin-bottom:12px;font-size:14px}
+.notice h2{margin-bottom:.3em}
+@media(max-width:600px){.notice .wrap{grid-template-columns:1fr}.notice-flyer{max-width:180px;margin:0 auto}.event.has-flyer{grid-template-columns:1fr}.event.has-flyer>a{max-width:260px}}

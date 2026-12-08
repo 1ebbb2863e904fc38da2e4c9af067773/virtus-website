@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@500;700&family=Tinos:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=21">
+<link rel="stylesheet" href="css/style.css?v=22">
 </head>
 <body>
 <header class="site-head">
@@ -33,18 +33,23 @@
 
 <section class="band"><div class="wrap">
   <h2>Coming up</h2>
-  <p class="muted">The two events below are examples to show the layout. Replace them with real dates.</p>
-  <!-- EVENTS: copy one <article class="event"> block per event. Delete the "Example" badge on real events -->
+  <!-- EVENTS: copy one <article class="event"> block per event. Move finished events down to Past events -->
   <div class="events">
-    <article class="event">
-      <div class="date"><b>17</b><span>Jan</span></div>
-      <div><h3>Kids grading <span class="badge">Example</span></h3>
-      <p>Saturday morning at the club. Ask your coach if you're ready to grade.</p></div>
-    </article>
-    <article class="event">
-      <div class="date"><b>07</b><span>Feb</span></div>
-      <div><h3>Women's self-defence session <span class="badge">Example</span></h3>
-      <p>A practical, women-only session. Open to members and non-members. Message us to book a place.</p></div>
+    <article class="event upcoming has-flyer" id="christmas-party">
+      <a href="images/events/christmas-party-flyer.jpg"><img src="images/events/christmas-party-flyer.jpg" alt="Virtus Christmas Party flyer: Saturday 19th December at Burnley Cricket Club, £15 a ticket, kids under 12 £10" width="900" height="1286"></a>
+      <div>
+        <div class="date-line">Sat 19 Dec</div>
+        <h3>Virtus Christmas Party</h3>
+        <p>Members and family all invited! Same people, different atmosphere. Good food, good people, stronger together.</p>
+        <ul class="ev-facts">
+        <li><b>When:</b> Saturday 19th December, from 6:30pm until late</li>
+        <li><b>Where:</b> Burnley Cricket Club</li>
+        <li><b>Tickets:</b> £15, kids under 12 £10</li>
+        <li><b>Food:</b> buffet served around 7:30pm, with a full halal selection</li>
+        <li><b>Plus:</b> games and a DJ</li>
+      </ul>
+        <p class="muted">Ask a coach at the gym or message us on <a href="https://www.facebook.com/p/Virtus-K1-Kickboxing-61571324046117/">Facebook</a> for tickets. Tap the flyer to see it full size.</p>
+      </div>
     </article>
   </div>
 </div></section>
@@ -90,6 +95,6 @@
 </footer>
 <!-- CHRISTMAS: delete the next line to remove the Christmas theme -->
 <script src="js/christmas.js?v=3"></script>
-<script src="js/main.js?v=7"></script>
+<script src="js/main.js?v=8"></script>
 </body>
 </html>

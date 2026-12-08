@@ -18,4 +18,8 @@
   }));
   const y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
+  // Hide announcements once their date has passed (data-until="YYYY-MM-DD" = last day shown)
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  document.querySelectorAll('[data-until]').forEach(el => { if (today > el.dataset.until) el.hidden = true; });
 }
