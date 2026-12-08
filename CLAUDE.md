@@ -19,3 +19,4 @@ The site owner is non-technical and edits by asking Claude from the phone app. K
 - Club kit page kit.html: one .kit-item per product; photos go in images/kit/ (square crop works best). Prices say "ask at the gym" until Wayne gives real ones.
 - Social events page social.html (menu label "Socials"): annual summer BBQ and Christmas party. Photos go in images/social/. No dates yet; never invent them.
 - Gallery categories: kotm = Kickboxer of the Month (kids holding trophies), grading = groups holding certificates/belts.
+- Christmas theme (Dec 2026): js/christmas.js adds snow, Santa hats on the logos and holly. To turn it off set CHRISTMAS_ON = false at the top of that file (one-line change), or remove its <script> line from all eight pages.
