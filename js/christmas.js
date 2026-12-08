@@ -1,5 +1,5 @@
 /*
-  CHRISTMAS THEME: falling snow, a Santa hat on the logos and a little holly.
+  CHRISTMAS THEME: falling snow, twinkling lights under the top bar, a Santa hat on the logos and a little holly.
   TO TURN IT OFF: change true to false on the line below (or delete this file's
   <script> line from the pages). Nothing else on the site depends on this file.
 */
@@ -25,6 +25,13 @@ const CHRISTMAS_ON = true;
       .foot-holly{position:relative;display:inline-block}
       .foot-holly .xmas-holly{width:40px;left:64px;top:68px}
       #xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+      .site-head .nav{z-index:2}
+      .xmas-lights{position:absolute;left:0;right:0;top:100%;height:30px;margin-top:3px;pointer-events:none;z-index:1;overflow:hidden}
+      .xmas-lights svg{position:absolute;left:0;top:0;width:100%;height:12px}
+      .xmas-bulb{position:absolute;top:4px;width:9px;height:14px;margin-left:-4.5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 6px 2px var(--c);animation:xmas-twinkle 1.8s ease-in-out infinite alternate;animation-delay:var(--d)}
+      .xmas-bulb::before{content:"";position:absolute;left:2px;top:-3px;width:5px;height:4px;border-radius:1px;background:#3a3c41}
+      @keyframes xmas-twinkle{0%{opacity:1;box-shadow:0 0 8px 3px var(--c)}60%{opacity:.85}100%{opacity:.35;box-shadow:0 0 1px 0 var(--c)}}
+      @media (prefers-reduced-motion:reduce){.xmas-bulb{animation:none}}
     `;
     document.head.appendChild(css);
 
@@ -34,6 +41,32 @@ const CHRISTMAS_ON = true;
       s.innerHTML = svg;
       parent.appendChild(s);
     };
+
+    // Twinkling lights hanging just under the red line of the top bar
+    const head = document.querySelector('.site-head');
+    if (head) {
+      const row = document.createElement('div');
+      row.className = 'xmas-lights';
+      row.setAttribute('aria-hidden', 'true');
+      head.appendChild(row);
+      const COLOURS = ['#ff3b3b', '#ffd23f', '#3ddc71', '#4aa8ff', '#ffffff'];
+      const build = () => {
+        const w = head.clientWidth, gap = 34, n = Math.ceil(w / gap) + 1;
+        let wire = 'M0 1';
+        let bulbs = '';
+        for (let i = 0; i < n; i++) {
+          const x = i * gap;
+          wire += ` Q${x + gap / 2} 9 ${x + gap} 1`;
+          const c = COLOURS[i % COLOURS.length];
+          const d = (-(i * 0.37) % 1.8).toFixed(2);
+          bulbs += `<span class="xmas-bulb" style="left:${x + gap / 2}px;--c:${c};--d:${d}s"></span>`;
+        }
+        row.innerHTML = `<svg viewBox="0 0 ${w} 12" preserveAspectRatio="none"><path d="${wire}" stroke="#2b2d31" stroke-width="1.5" fill="none"/></svg>` + bulbs;
+      };
+      build();
+      let t;
+      window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(build, 150); });
+    }
 
     // Header logo on every page
     const brand = document.querySelector('.brand');
