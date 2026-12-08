@@ -33,7 +33,7 @@ const CHRISTMAS_ON = true;
       .xmas-bulb::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;background:linear-gradient(rgba(255,236,200,.9),rgba(255,236,200,.9)) center/1px 100% no-repeat,linear-gradient(rgba(255,236,200,.9),rgba(255,236,200,.9)) center/100% 1px no-repeat;opacity:0;animation:xmas-spark var(--s) ease-in-out infinite alternate;animation-delay:var(--d)}
       @keyframes xmas-twinkle{0%{opacity:1}100%{opacity:.55;box-shadow:0 0 3px 1px rgba(255,190,90,.6),0 0 6px 2px rgba(255,160,60,.2)}}
       @keyframes xmas-spark{0%{opacity:.85;transform:rotate(45deg) scale(1)}40%{opacity:0;transform:rotate(45deg) scale(.4)}100%{opacity:0}}
-      @media (prefers-reduced-motion:reduce){.xmas-bulb,.xmas-bulb::after{animation:none}}
+      @media (prefers-reduced-motion:reduce){.xmas-bulb,.xmas-bulb::after{animation-duration:3.5s}}
     `;
     document.head.appendChild(css);
 
@@ -99,9 +99,10 @@ const CHRISTMAS_ON = true;
       add(w, 'xmas-holly', HOLLY);
     }
 
-    // Gentle snowfall (skipped for people who ask their phone for reduced motion)
+    // Gentle snowfall. Computers with animations turned off (common on Windows) still get snow,
+    // just a slower, lighter fall.
     const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!calm) {
+    {
       const cv = document.createElement('canvas');
       cv.id = 'xmas-snow';
       cv.setAttribute('aria-hidden', 'true');
@@ -113,7 +114,7 @@ const CHRISTMAS_ON = true;
         W = window.innerWidth; H = window.innerHeight;
         cv.width = W * r; cv.height = H * r;
         ctx.setTransform(r, 0, 0, r, 0, 0);
-        const n = Math.round(Math.min(90, Math.max(35, W / 14)));
+        const n = Math.round(Math.min(90, Math.max(35, W / 14)) * (calm ? 0.6 : 1));
         while (flakes.length < n) flakes.push(make(true));
         flakes.length = n;
       };
@@ -121,7 +122,7 @@ const CHRISTMAS_ON = true;
         x: Math.random() * W,
         y: anywhere ? Math.random() * H : -6,
         r: 1 + Math.random() * 2.6,
-        s: 0.35 + Math.random() * 0.9,
+        s: (0.35 + Math.random() * 0.9) * (calm ? 0.6 : 1),
         d: Math.random() * Math.PI * 2,
         a: 0.45 + Math.random() * 0.45
       });
