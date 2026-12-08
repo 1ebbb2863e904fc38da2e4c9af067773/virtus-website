@@ -26,12 +26,14 @@ const CHRISTMAS_ON = true;
       .foot-holly .xmas-holly{width:40px;left:64px;top:68px}
       #xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
       .site-head .nav{z-index:2}
-      .xmas-lights{position:absolute;left:0;right:0;top:100%;height:30px;margin-top:3px;pointer-events:none;z-index:1;overflow:hidden}
-      .xmas-lights svg{position:absolute;left:0;top:0;width:100%;height:12px}
-      .xmas-bulb{position:absolute;top:4px;width:9px;height:14px;margin-left:-4.5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 6px 2px var(--c);animation:xmas-twinkle 1.8s ease-in-out infinite alternate;animation-delay:var(--d)}
-      .xmas-bulb::before{content:"";position:absolute;left:2px;top:-3px;width:5px;height:4px;border-radius:1px;background:#3a3c41}
-      @keyframes xmas-twinkle{0%{opacity:1;box-shadow:0 0 8px 3px var(--c)}60%{opacity:.85}100%{opacity:.35;box-shadow:0 0 1px 0 var(--c)}}
-      @media (prefers-reduced-motion:reduce){.xmas-bulb{animation:none}}
+      .xmas-lights{position:absolute;left:0;right:0;top:100%;height:34px;margin-top:2px;pointer-events:none;z-index:1;overflow:hidden}
+      .xmas-lights svg{position:absolute;left:0;top:0;width:100%;height:14px}
+      .xmas-bulb{position:absolute;width:6px;height:7px;margin-left:-3px;border-radius:50%;background:#fff3d6;box-shadow:0 0 4px 2px rgba(255,190,90,.95),0 0 12px 5px rgba(255,160,60,.45);animation:xmas-twinkle var(--s) ease-in-out infinite alternate;animation-delay:var(--d)}
+      .xmas-bulb::before{content:"";position:absolute;left:1px;bottom:5px;width:4px;height:9px;border-radius:1px;background:#1c2018;transform-origin:50% 100%;transform:rotate(var(--r))}
+      .xmas-bulb::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;background:linear-gradient(rgba(255,236,200,.9),rgba(255,236,200,.9)) center/1px 100% no-repeat,linear-gradient(rgba(255,236,200,.9),rgba(255,236,200,.9)) center/100% 1px no-repeat;opacity:0;animation:xmas-spark var(--s) ease-in-out infinite alternate;animation-delay:var(--d)}
+      @keyframes xmas-twinkle{0%{opacity:1}100%{opacity:.55;box-shadow:0 0 3px 1px rgba(255,190,90,.6),0 0 6px 2px rgba(255,160,60,.2)}}
+      @keyframes xmas-spark{0%{opacity:.85;transform:rotate(45deg) scale(1)}40%{opacity:0;transform:rotate(45deg) scale(.4)}100%{opacity:0}}
+      @media (prefers-reduced-motion:reduce){.xmas-bulb,.xmas-bulb::after{animation:none}}
     `;
     document.head.appendChild(css);
 
@@ -49,19 +51,21 @@ const CHRISTMAS_ON = true;
       row.className = 'xmas-lights';
       row.setAttribute('aria-hidden', 'true');
       head.appendChild(row);
-      const COLOURS = ['#ff3b3b', '#ffd23f', '#3ddc71', '#4aa8ff', '#ffffff'];
       const build = () => {
-        const w = head.clientWidth, gap = 34, n = Math.ceil(w / gap) + 1;
-        let wire = 'M0 1';
+        const w = head.clientWidth, gap = 22, n = Math.ceil(w / gap) + 1;
+        let wire = 'M0 2';
         let bulbs = '';
         for (let i = 0; i < n; i++) {
           const x = i * gap;
-          wire += ` Q${x + gap / 2} 9 ${x + gap} 1`;
-          const c = COLOURS[i % COLOURS.length];
-          const d = (-(i * 0.37) % 1.8).toFixed(2);
-          bulbs += `<span class="xmas-bulb" style="left:${x + gap / 2}px;--c:${c};--d:${d}s"></span>`;
+          const sag = 6 + ((i * 7) % 5);
+          wire += ` Q${x + gap / 2} ${sag + 3} ${x + gap} 2`;
+          const r = ((i * 53) % 50) - 25;
+          const top = sag + 6 + ((i * 3) % 4);
+          const d = (-((i * 0.61) % 2.4)).toFixed(2);
+          const sp = (1.4 + ((i * 0.37) % 1.2)).toFixed(2);
+          bulbs += `<span class="xmas-bulb" style="left:${x + gap / 2}px;top:${top}px;--r:${r}deg;--d:${d}s;--s:${sp}s"></span>`;
         }
-        row.innerHTML = `<svg viewBox="0 0 ${w} 12" preserveAspectRatio="none"><path d="${wire}" stroke="#2b2d31" stroke-width="1.5" fill="none"/></svg>` + bulbs;
+        row.innerHTML = `<svg viewBox="0 0 ${w} 14" preserveAspectRatio="none"><path d="${wire}" stroke="#1c2018" stroke-width="1.6" fill="none"/></svg>` + bulbs;
       };
       build();
       let t;
