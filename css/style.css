@@ -56,6 +56,17 @@ p{margin:0 0 1em;max-width:68ch}
   .nav a{padding:14px 12px;font-size:17px}
 }
 
+/* Desktop only (wider than the phone/tablet menu): keep every menu button on one row */
+@media(min-width:1201px){
+  .site-head .wrap{gap:12px}
+  .nav{flex-wrap:nowrap;gap:2px}
+  .nav a{white-space:nowrap;padding:10px 11px;font-size:14.5px}
+}
+@media(min-width:1201px) and (max-width:1400px){
+  .nav a{padding:8px 8px;font-size:14px}
+  .brand .motto{font-size:18px}
+}
+
 /* ---------- Buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:4px;background:var(--red);color:var(--white);font-weight:700;text-decoration:none;border:2px solid var(--red);font-size:16px}
 .btn:hover{background:var(--red-dark);border-color:var(--red-dark)}
