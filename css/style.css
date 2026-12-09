@@ -289,3 +289,15 @@ p{margin:0 0 1em;max-width:68ch}
 .class-alert p{margin:0;color:#f1ead8}
 .class-alert b{color:#fff}
 .class-alert a{color:#f0b429;font-weight:700}
+
+/* ---------- Latest from Facebook ---------- */
+.fb-band{background:linear-gradient(180deg,#000,#111214)}
+.fb-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(24px,5vw,64px);align-items:center}
+.fb-intro .tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:4px 12px;border-radius:3px;margin-bottom:14px;font-size:14px}
+.fb-frame{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.fb-top{display:flex;align-items:center;gap:10px;background:var(--red);color:#fff;font-weight:700;padding:12px 16px}
+.fb-top svg{width:22px;height:22px;flex:none}
+.fb-feed{background:#fff;min-height:200px;padding:10px 0}
+.fb-fallback{margin:0;padding:12px 16px;font-size:13px;color:var(--grey)}
+.fb-fallback a{color:var(--white)}
+@media(max-width:900px){.fb-wrap{grid-template-columns:1fr}.fb-frame{max-width:520px;width:100%;margin:0 auto}}
