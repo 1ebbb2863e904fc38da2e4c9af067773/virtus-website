@@ -278,3 +278,4 @@ p{margin:0 0 1em;max-width:68ch}
 .stats-list div{background:var(--black);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
 .stats-list dt{font-size:12px;color:var(--grey);text-transform:uppercase;letter-spacing:.04em}
 .stats-list dd{margin:2px 0 0;color:var(--white);font-weight:700;font-size:15px}
+.person .stats-list+.titles{margin-top:14px}
