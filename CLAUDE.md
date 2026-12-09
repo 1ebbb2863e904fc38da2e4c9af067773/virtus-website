@@ -23,4 +23,4 @@ The site owner is non-technical and edits by asking Claude from the phone app. K
 - Christmas Party 2026 (Sat 19 Dec, Burnley Cricket Club): flyer images/events/christmas-party-flyer.jpg; on events.html (#christmas-party), social.html and a home page .notice. Home notices use data-until="YYYY-MM-DD" (main.js hides them after that day). After the party, move the event to Past events.
 - team.html = coaches only; fighters.html = fighters/champions (WKO golds), fight photos. Keep them separate (Wayne asked).
 - Fighter photos: images/fighters/. A fighter with details uses <article class="person fighter"> with a .stats-list (Training, Grade, Record, Fave move); fighters without details are simple .card blocks.
-- Home page "Latest from Facebook" (.fb-band): Facebook Page Plugin iframe built in main.js at the box width (180-500px). Uses page id URL https://www.facebook.com/61571324046117. Delete the section to remove it.
+- Wayne tried and rejected an embedded Facebook feed on the home page (Dec 2026). Don't re-add it.
