@@ -279,3 +279,6 @@ p{margin:0 0 1em;max-width:68ch}
 .stats-list dt{font-size:12px;color:var(--grey);text-transform:uppercase;letter-spacing:.04em}
 .stats-list dd{margin:2px 0 0;color:var(--white);font-weight:700;font-size:15px}
 .person .stats-list+.titles{margin-top:14px}
+.event.update{border-left-color:#f0b429;background:#221d10}
+.event[hidden]{display:none}
+.update-tag{display:inline-block;background:#f0b429;color:#000;font-weight:700;font-size:13px;padding:2px 10px;border-radius:3px;margin-bottom:8px}
