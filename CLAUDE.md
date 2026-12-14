@@ -21,6 +21,7 @@ The site owner is non-technical and edits by asking Claude from the phone app. K
 - Gallery categories: kotm = Kickboxer of the Month (kids holding trophies), grading = groups holding certificates/belts.
 - Christmas theme (Dec 2026): js/christmas.js adds snow, twinkling lights under the header red line, Santa hats on the logos and holly. To turn it off set CHRISTMAS_ON = false at the top of that file (one-line change), or remove its <script> line from all eight pages. Bump christmas.js?v= on all pages after editing it.
 - Christmas Party 2026 (Sat 19 Dec, Burnley Cricket Club): flyer images/events/christmas-party-flyer.jpg; on events.html (#christmas-party), social.html and a home page .notice. Home notices use data-until="YYYY-MM-DD" (main.js hides them after that day). After the party, move the event to Past events.
+- Christmas closure (Sat 19 Dec 2026 to Mon 4 Jan 2027): poster images/events/christmas-closure-poster.jpg; on events.html (#christmas-closure) and a home page .notice, both data-until="2027-01-04" so they hide themselves afterwards. Separate from the party.
 - team.html = coaches only; fighters.html = fighters/champions (WKO golds), fight photos. Keep them separate (Wayne asked).
 - Fighter photos: images/fighters/. A fighter with details uses <article class="person fighter"> with a .stats-list (Training, Grade, Record, Fave move); fighters without details are simple .card blocks.
 - Wayne tried and rejected an embedded Facebook feed on the home page (Dec 2026). Don't re-add it.
