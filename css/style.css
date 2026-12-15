@@ -289,3 +289,14 @@ p{margin:0 0 1em;max-width:68ch}
 .class-alert p{margin:0;color:#f1ead8}
 .class-alert b{color:#fff}
 .class-alert a{color:#f0b429;font-weight:700}
+
+/* ---------- WhatsApp group chat poster (home + contact) ---------- */
+.wa-join{background:linear-gradient(90deg,#0c2a17,#000 70%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wa-join .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(28px,4vw,48px) max(5vw,16px)}
+.wa-poster img{width:100%;height:auto;border-radius:8px;box-shadow:0 10px 28px rgba(0,0,0,.6)}
+.wa-join .tag{display:inline-block;background:#25d366;color:#000;font-weight:700;padding:4px 12px;border-radius:3px;margin-bottom:12px;font-size:14px}
+.wa-join h2{margin-bottom:.3em}
+.btn.wa-btn{background:#25d366;border-color:#25d366;color:#000;gap:10px}
+.btn.wa-btn:hover{background:#1ebe5b;border-color:#1ebe5b}
+.btn.wa-btn svg{width:22px;height:22px}
+@media(max-width:700px){.wa-join .wrap{grid-template-columns:1fr}.wa-poster{max-width:340px;width:100%;margin:0 auto}}
