@@ -333,3 +333,7 @@ p{margin:0 0 1em;max-width:68ch}
 .massage-info img{width:100%;height:auto;border-radius:10px;border:3px solid var(--red)}
 @media(max-width:1000px){.massage-types{grid-template-columns:1fr 1fr}.massage-info{grid-column:1/-1;max-width:520px}}
 @media(max-width:640px){.massage-types{grid-template-columns:1fr}}
+.massage-intro{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+.massage-photo img{width:100%;height:auto;max-height:780px;object-fit:cover;object-position:50% 30%;border-radius:10px;border:3px solid var(--red);box-shadow:0 10px 28px rgba(0,0,0,.6)}
+.massage-logo.small{max-width:360px;margin-bottom:20px}
+@media(max-width:760px){.massage-intro{grid-template-columns:1fr}.massage-photo{max-width:280px;margin:0 auto}.massage-photo img{max-height:none}}
