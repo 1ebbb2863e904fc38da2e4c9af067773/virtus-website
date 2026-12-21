@@ -19,6 +19,7 @@ The site owner is non-technical and edits by asking Claude from the phone app. K
 - Club kit page kit.html: one .kit-item per product; photos go in images/kit/ (square crop works best). Prices say "ask at the gym" until Wayne gives real ones.
 - Social events page social.html (menu label "Socials"): annual summer BBQ and Christmas party. Photos go in images/social/. No dates yet; never invent them.
 - Gallery categories: kotm = Kickboxer of the Month (kids holding trophies), grading = groups holding certificates/belts.
+- Student of the Year: Indi (Dec 2026), home page .notice.sotm above Isaac, data-until 2027-01-31; 2 photos in gallery (kotm).
 - Student of the Month: home page .notice.sotm feature (photo + text), data-until auto-hides it. Isaac (6), Dec 2026, until 2027-01-15; photo also in gallery (kotm). Swap photo/text for the next one.
 - Christmas theme (Dec 2026): js/christmas.js adds snow, twinkling lights under the header red line, Santa hats on the logos and holly. To turn it off set CHRISTMAS_ON = false at the top of that file (one-line change), or remove its <script> line from all eight pages. Bump christmas.js?v= on all pages after editing it.
 - Christmas Party 2026 (Sat 19 Dec, Burnley Cricket Club): flyer images/events/christmas-party-flyer.jpg; on events.html (#christmas-party), social.html and a home page .notice. Home notices use data-until="YYYY-MM-DD" (main.js hides them after that day). After the party, move the event to Past events.
