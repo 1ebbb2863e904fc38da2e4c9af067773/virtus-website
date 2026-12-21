@@ -325,3 +325,11 @@ p{margin:0 0 1em;max-width:68ch}
 .notice.massage .wrap{grid-template-columns:minmax(0,440px) minmax(0,1fr)}
 @media(max-width:760px){.massage-intro{grid-template-columns:1fr}}
 @media(max-width:600px){.notice.massage .wrap{grid-template-columns:1fr}}
+.massage-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start;margin-top:20px}
+.massage-types .muted{margin-top:12px}
+.tick-list{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px;color:#d0d1d4}
+.tick-list li{position:relative;padding-left:28px}
+.tick-list li::before{content:"\2713";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.massage-info img{width:100%;height:auto;border-radius:10px;border:3px solid var(--red)}
+@media(max-width:1000px){.massage-types{grid-template-columns:1fr 1fr}.massage-info{grid-column:1/-1;max-width:520px}}
+@media(max-width:640px){.massage-types{grid-template-columns:1fr}}
