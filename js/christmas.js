@@ -28,12 +28,14 @@ const CHRISTMAS_ON = true;
       .site-head .nav{z-index:2}
       .xmas-lights{position:absolute;left:0;right:0;top:100%;height:34px;margin-top:2px;pointer-events:none;z-index:1;overflow:hidden}
       .xmas-lights svg{position:absolute;left:0;top:0;width:100%;height:14px}
-      .xmas-bulb{position:absolute;width:6px;height:7px;margin-left:-3px;border-radius:50%;background:#fff3d6;box-shadow:0 0 4px 2px rgba(255,190,90,.95),0 0 12px 5px rgba(255,160,60,.45);animation:xmas-twinkle var(--s) ease-in-out infinite alternate;animation-delay:var(--d)}
+      .xmas-grp{position:absolute;inset:0;will-change:opacity;animation:xmas-twinkle var(--s) ease-in-out infinite alternate;animation-delay:var(--d)}
+      .xmas-bulb{position:absolute;width:6px;height:7px;margin-left:-3px;border-radius:50%;background:#fff3d6;box-shadow:0 0 4px 2px rgba(255,190,90,.95),0 0 12px 5px rgba(255,160,60,.45)}
       .xmas-bulb::before{content:"";position:absolute;left:1px;bottom:5px;width:4px;height:9px;border-radius:1px;background:#1c2018;transform-origin:50% 100%;transform:rotate(var(--r))}
-      .xmas-bulb::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;background:linear-gradient(rgba(255,236,200,.9),rgba(255,236,200,.9)) center/1px 100% no-repeat,linear-gradient(rgba(255,236,200,.9),rgba(255,236,200,.9)) center/100% 1px no-repeat;opacity:0;animation:xmas-spark var(--s) ease-in-out infinite alternate;animation-delay:var(--d)}
-      @keyframes xmas-twinkle{0%{opacity:1}100%{opacity:.55;box-shadow:0 0 3px 1px rgba(255,190,90,.6),0 0 6px 2px rgba(255,160,60,.2)}}
-      @keyframes xmas-spark{0%{opacity:.85;transform:rotate(45deg) scale(1)}40%{opacity:0;transform:rotate(45deg) scale(.4)}100%{opacity:0}}
-      @media (prefers-reduced-motion:reduce){.xmas-bulb,.xmas-bulb::after{animation-duration:3.5s}}
+      .xmas-spark{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;transform:rotate(45deg);background:linear-gradient(rgba(255,236,200,.9),rgba(255,236,200,.9)) center/1px 100% no-repeat,linear-gradient(rgba(255,236,200,.9),rgba(255,236,200,.9)) center/100% 1px no-repeat}
+      .xmas-grp.sparks{animation-name:xmas-spark}
+      @keyframes xmas-twinkle{0%{opacity:1}100%{opacity:.45}}
+      @keyframes xmas-spark{0%{opacity:.85}40%{opacity:0}100%{opacity:0}}
+      @media (prefers-reduced-motion:reduce){.xmas-grp{animation-duration:3.5s!important}}
     `;
     document.head.appendChild(css);
 
@@ -51,21 +53,27 @@ const CHRISTMAS_ON = true;
       row.className = 'xmas-lights';
       row.setAttribute('aria-hidden', 'true');
       head.appendChild(row);
+      // The bulbs are split into 4 groups and each group fades as one piece. This looks the same as
+      // every bulb twinkling on its own, but the computer only has to fade 4 layers instead of
+      // repainting ~100 glowing bulbs every frame (that was what made desktops lag).
+      const GROUPS = [['1.6s', '0s'], ['2.1s', '-0.7s'], ['1.3s', '-1.1s'], ['2.5s', '-1.8s']];
       const build = () => {
         const w = head.clientWidth, gap = 22, n = Math.ceil(w / gap) + 1;
         let wire = 'M0 2';
-        let bulbs = '';
+        const bulbs = GROUPS.map(() => '');
+        let sparks = '';
         for (let i = 0; i < n; i++) {
           const x = i * gap;
           const sag = 6 + ((i * 7) % 5);
           wire += ` Q${x + gap / 2} ${sag + 3} ${x + gap} 2`;
           const r = ((i * 53) % 50) - 25;
           const top = sag + 6 + ((i * 3) % 4);
-          const d = (-((i * 0.61) % 2.4)).toFixed(2);
-          const sp = (1.4 + ((i * 0.37) % 1.2)).toFixed(2);
-          bulbs += `<span class="xmas-bulb" style="left:${x + gap / 2}px;top:${top}px;--r:${r}deg;--d:${d}s;--s:${sp}s"></span>`;
+          bulbs[(i * 3) % 4] += `<span class="xmas-bulb" style="left:${x + gap / 2}px;top:${top}px;--r:${r}deg"></span>`;
+          if (i % 5 === 2) sparks += `<span class="xmas-spark" style="left:${x + gap / 2}px;top:${top + 3.5}px"></span>`;
         }
-        row.innerHTML = `<svg viewBox="0 0 ${w} 14" preserveAspectRatio="none"><path d="${wire}" stroke="#1c2018" stroke-width="1.6" fill="none"/></svg>` + bulbs;
+        row.innerHTML = `<svg viewBox="0 0 ${w} 14" preserveAspectRatio="none"><path d="${wire}" stroke="#1c2018" stroke-width="1.6" fill="none"/></svg>` +
+          bulbs.map((h, g) => `<div class="xmas-grp" style="--s:${GROUPS[g][0]};--d:${GROUPS[g][1]}">${h}</div>`).join('') +
+          `<div class="xmas-grp sparks" style="--s:1.9s;--d:-0.4s">${sparks}</div>`;
       };
       build();
       let t;
@@ -108,13 +116,15 @@ const CHRISTMAS_ON = true;
       cv.setAttribute('aria-hidden', 'true');
       document.body.appendChild(cv);
       const ctx = cv.getContext('2d');
+      const Q = 0.75;
       let W = 0, H = 0, flakes = [];
       const size = () => {
-        const r = window.devicePixelRatio || 1;
+        // Drawn at a lower resolution and stretched to fit: soft snow dots look the same
+        // and it is far less work for the computer.
         W = window.innerWidth; H = window.innerHeight;
-        cv.width = W * r; cv.height = H * r;
-        ctx.setTransform(r, 0, 0, r, 0, 0);
-        const n = Math.round(Math.min(90, Math.max(35, W / 14)) * (calm ? 0.6 : 1));
+        cv.width = Math.ceil(W * Q); cv.height = Math.ceil(H * Q);
+        ctx.setTransform(Q, 0, 0, Q, 0, 0);
+        const n = Math.round(Math.min(60, Math.max(30, W / 22)) * (calm ? 0.6 : 1));
         while (flakes.length < n) flakes.push(make(true));
         flakes.length = n;
       };
@@ -126,21 +136,27 @@ const CHRISTMAS_ON = true;
         d: Math.random() * Math.PI * 2,
         a: 0.45 + Math.random() * 0.45
       });
-      const tick = () => {
+      // Snow moves 30 times a second (not 60-144), which halves the work or better and still looks smooth.
+      const STEP = 1000 / 30;
+      let last = 0;
+      const tick = (now) => {
+        if (!document.hidden) raf = requestAnimationFrame(tick);
+        if (now - last < STEP - 2) return;
+        const k = last ? Math.min((now - last) / (1000 / 60), 3) : 1;
+        last = now;
         ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#fff';
         for (const f of flakes) {
-          f.y += f.s; f.d += 0.012; f.x += Math.sin(f.d) * 0.4;
+          f.y += f.s * k; f.d += 0.012 * k; f.x += Math.sin(f.d) * 0.4 * k;
           if (f.y > H + 6 || f.x < -10 || f.x > W + 10) Object.assign(f, make(false));
           ctx.globalAlpha = f.a;
-          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = '#fff'; ctx.fill();
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
         }
-        if (!document.hidden) raf = requestAnimationFrame(tick);
       };
       let raf;
       size();
       window.addEventListener('resize', size);
-      document.addEventListener('visibilitychange', () => { if (!document.hidden) { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); } });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) { cancelAnimationFrame(raf); last = 0; raf = requestAnimationFrame(tick); } });
       raf = requestAnimationFrame(tick);
     }
   }
