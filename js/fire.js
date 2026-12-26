@@ -2,13 +2,15 @@
   FIRE THEME: a soft orange fire glow flickering up from the bottom of the screen, with a few embers drifting up.
   TO TURN IT OFF: change true to false on the line below (or delete this file's
   <script> line from the pages). Nothing else on the site depends on this file.
-  TO CHANGE THE STRENGTH: GLOW is the brightness (0.8 = normal, 1 = strong), EMBERS is how many (1 = normal).
+  TO CHANGE THE STRENGTH: GLOW is the brightness (0.8 = normal, 1 = strong), EMBERS is how many (1.5 = normal),
+  HEIGHT is how far up the glow comes (0.68 = normal, 1 = about half the screen).
 */
 const FIRE_ON = true;
 
 {
   const GLOW = 0.8;
-  const EMBERS = 1;
+  const EMBERS = 1.5;
+  const HEIGHT = 0.68;
 
   if (FIRE_ON) {
     // Devices with animations turned off (common on Windows) get a slower, calmer fire.
@@ -22,8 +24,8 @@ const FIRE_ON = true;
       #fire .glow{position:absolute;inset:0;opacity:${GLOW}}
       #fire i{position:absolute;bottom:0;display:block;transform-origin:50% 100%;will-change:transform,opacity;animation:fire-a var(--s) ease-in-out var(--d) infinite}
       #fire i.b{animation-name:fire-b}
-      #fire .bed{left:0;right:0;height:52%;background:linear-gradient(0deg,rgba(255,106,20,.34) 0%,rgba(255,92,16,.2) 22%,rgba(240,74,14,.09) 52%,rgba(220,60,10,.03) 78%,rgba(220,60,10,0) 100%)}
-      #fire .lick{width:var(--w);left:var(--x);height:var(--h);margin-left:calc(var(--w) / -2);background:radial-gradient(50% 100% at 50% 100%,rgba(255,150,40,.42) 0%,rgba(255,112,22,.26) 30%,rgba(245,80,14,.1) 62%,rgba(230,60,10,0) 100%)}
+      #fire .bed{left:0;right:0;height:${52 * HEIGHT}%;background:linear-gradient(0deg,rgba(255,106,20,.34) 0%,rgba(255,92,16,.2) 22%,rgba(240,74,14,.09) 52%,rgba(220,60,10,.03) 78%,rgba(220,60,10,0) 100%)}
+      #fire .lick{width:var(--w);left:var(--x);height:calc(var(--h) * ${HEIGHT});margin-left:calc(var(--w) / -2);background:radial-gradient(50% 100% at 50% 100%,rgba(255,150,40,.42) 0%,rgba(255,112,22,.26) 30%,rgba(245,80,14,.1) 62%,rgba(230,60,10,0) 100%)}
       #fire canvas{position:absolute;inset:0;width:100%;height:100%}
       @keyframes fire-a{0%,100%{opacity:.7;transform:scaleY(.9)}14%{opacity:.92;transform:scaleY(1.03)}27%{opacity:.76;transform:scaleY(.94)}45%{opacity:1;transform:scaleY(1.1)}58%{opacity:.8;transform:scaleY(.97)}73%{opacity:.95;transform:scaleY(1.05)}86%{opacity:.66;transform:scaleY(.88)}}
       @keyframes fire-b{0%,100%{opacity:.85;transform:scaleY(1) skewX(0)}18%{opacity:.5;transform:scaleY(.82) skewX(3deg)}33%{opacity:.95;transform:scaleY(1.14) skewX(-2deg)}49%{opacity:.62;transform:scaleY(.9) skewX(-4deg)}66%{opacity:1;transform:scaleY(1.2) skewX(2deg)}82%{opacity:.58;transform:scaleY(.86) skewX(4deg)}}
