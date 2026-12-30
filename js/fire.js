@@ -30,6 +30,14 @@ const FIRE_ON = true;
       @keyframes fire-a{0%,100%{opacity:.7;transform:scaleY(.9)}14%{opacity:.92;transform:scaleY(1.03)}27%{opacity:.76;transform:scaleY(.94)}45%{opacity:1;transform:scaleY(1.1)}58%{opacity:.8;transform:scaleY(.97)}73%{opacity:.95;transform:scaleY(1.05)}86%{opacity:.66;transform:scaleY(.88)}}
       @keyframes fire-b{0%,100%{opacity:.85;transform:scaleY(1) skewX(0)}18%{opacity:.5;transform:scaleY(.82) skewX(3deg)}33%{opacity:.95;transform:scaleY(1.14) skewX(-2deg)}49%{opacity:.62;transform:scaleY(.9) skewX(-4deg)}66%{opacity:1;transform:scaleY(1.2) skewX(2deg)}82%{opacity:.58;transform:scaleY(.86) skewX(4deg)}}
       .site-foot .copy{color:#d0d1d4}
+      /* iPhone Safari 26 and newer only (see below) */
+      .fire-ios body{position:relative}
+      .fire-ios #fire-page{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:15}
+      .fire-ios #fire{position:absolute;top:0;bottom:auto;overflow:visible;will-change:transform}
+      .fire-ios #fire::after{content:"";position:absolute;left:0;right:0;top:100%;height:300px;background:rgba(255,115,25,.4)}
+      .fire-ios #fire-page::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(0deg,#6a350d,rgba(106,53,13,0))}
+      .fire-ios .site-foot{padding-bottom:130px}
+      .fire-ios.fire-end{background:#6a350d}
       @media print{#fire{display:none}}
     `;
     document.head.appendChild(css);
@@ -49,7 +57,44 @@ const FIRE_ON = true;
     box.innerHTML = `<div class="glow"><i class="bed" style="--s:${4.3 * slow}s;--d:0s"></i>` +
       LICKS.map(([x, w, h, s, d]) => `<i class="lick b" style="--x:${x};--w:${w};--h:${h};--s:${s * slow}s;--d:${d}s"></i>`).join('') +
       '</div><canvas></canvas>';
-    document.body.appendChild(box);
+
+    // iPhone Safari 26+ has a see-through address bar floating over the page, but it cuts anything
+    // pinned to the screen (position:fixed or sticky) off in a hard line just above that bar. Ordinary
+    // page content does show behind it. So there the fire is part of the page and is moved along with
+    // the scrolling, which lets it reach the real bottom edge of the screen.
+    const ua = navigator.userAgent;
+    const ver = /iPhone/.test(ua) && /Version\/(\d+)/.exec(ua);
+    const behindBar = !!ver && +ver[1] >= 26;
+    let follow = () => {};
+    if (behindBar) {
+      const root = document.documentElement;
+      root.classList.add('fire-ios');
+      const page = document.createElement('div');
+      page.id = 'fire-page';
+      page.setAttribute('aria-hidden', 'true');
+      page.appendChild(box);
+      document.body.appendChild(page);
+      const STATUS = 50;                               // clock strip at the top of the phone
+      let was = '';
+      follow = () => {
+        const tall = window.innerHeight > window.innerWidth;
+        const full = tall ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+        // Height of the strip behind the address bar; it changes as the bar grows and shrinks
+        const bar = Math.max(0, Math.min(110, full - window.innerHeight - (tall ? STATUS : 0)));
+        const y = Math.round(window.scrollY + window.innerHeight + bar - full);
+        const now = full + '|' + y;
+        if (now === was) return;
+        was = now;
+        box.style.height = full + 'px';
+        box.style.transform = `translate3d(0,${y}px,0)`;
+        // At the very end of the page Safari shows plain background behind the bar: colour it to match
+        root.classList.toggle('fire-end', window.scrollY > 0 && window.scrollY + window.innerHeight * 1.5 > document.body.offsetHeight);
+      };
+      follow();
+      window.addEventListener('scroll', follow, { passive: true });
+    } else {
+      document.body.appendChild(box);
+    }
 
     const cv = box.querySelector('canvas');
     const ctx = cv.getContext('2d');
@@ -85,6 +130,7 @@ const FIRE_ON = true;
       };
     };
     const size = () => {
+      follow();
       const w = box.clientWidth, h = box.clientHeight;
       if (w === W && h === H) return;
       W = w; H = h;
@@ -97,6 +143,7 @@ const FIRE_ON = true;
     // Embers move 30 times a second: smooth enough, and light work for phones.
     const tick = (now) => {
       raf = requestAnimationFrame(tick);
+      follow();
       if (now - last < 31) return;
       const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
       last = now;
