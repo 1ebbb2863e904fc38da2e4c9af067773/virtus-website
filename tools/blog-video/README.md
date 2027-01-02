@@ -14,4 +14,5 @@ Wayne wants one new post every week about kickboxing or K1: interesting, informa
 
 ## Topic ideas
 Done: push kick (2 Jan 2027).
-Next: the jab; what is K1 and how is it different from kickboxing and Muay Thai; the straight knee; the cross (power from the floor up); how to block kicks (the check); your first class, what to expect; stance and footwork; the low kick; the roundhouse; hook to the body; how a K1 fight is scored; how to wrap your hands; best beginner combinations; skipping for fitness; how belts and gradings work (ask Wayne for the club's own system first).
+Sat 9 Jan 2027: the roundhouse kick (Wayne asked for this one).
+After that: the jab; what is K1 and how is it different from kickboxing and Muay Thai; the straight knee; the cross (power from the floor up); how to block kicks (the check); your first class, what to expect; stance and footwork; the low kick; hook to the body; how a K1 fight is scored; how to wrap your hands; best beginner combinations; skipping for fitness; how belts and gradings work (ask Wayne for the club's own system first).
